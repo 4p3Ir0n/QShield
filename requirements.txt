@@ -4,3 +4,5 @@ pennylane
 scikit-learn
 uvicorn
 streamlit
+pycryptodome
+cryptography
