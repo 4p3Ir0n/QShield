@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reading Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="panel">
+      <!-- Drag handle / title bar -->
+      <header class="bar drag">
+        <div class="title">
+          <span class="dot" id="stealthDot" title="Stealth status"></span>
+          Notes
+        </div>
+        <div class="bar-actions no-drag">
+          <button id="settingsBtn" class="icon" title="Settings">&#9881;</button>
+          <button id="closeBtn" class="icon" title="Hide (Ctrl/Cmd+Shift+Space)">&#10005;</button>
+        </div>
+      </header>
+
+      <!-- Note picker -->
+      <div class="row no-drag">
+        <select id="noteSelect" class="select"></select>
+      </div>
+
+      <!-- Note content -->
+      <main id="content" class="content no-drag">
+        <p class="muted">Select a note to begin.</p>
+      </main>
+
+      <!-- AI ask bar -->
+      <div class="ai no-drag">
+        <div id="aiOutput" class="ai-output hidden"></div>
+        <div class="ai-row">
+          <input
+            id="aiInput"
+            class="ai-input"
+            type="text"
+            placeholder="Ask about this note… (e.g. summarize)"
+          />
+          <button id="askBtn" class="ask">Ask</button>
+        </div>
+      </div>
+
+      <!-- Settings drawer -->
+      <div id="settings" class="settings hidden no-drag">
+        <label class="field">
+          <span>Opacity</span>
+          <input id="opacity" type="range" min="0.2" max="1" step="0.05" />
+        </label>
+        <label class="field switch">
+          <span>Invisible on screen-share</span>
+          <input id="stealth" type="checkbox" />
+        </label>
+        <label class="field">
+          <span>Anthropic API key (optional)</span>
+          <input id="apiKey" type="password" placeholder="sk-ant-…" />
+        </label>
+        <p class="hint">
+          Shortcuts — hide/show: Ctrl/Cmd+Shift+Space · click-through:
+          Ctrl/Cmd+Shift+X · toggle stealth: Ctrl/Cmd+Shift+H · opacity:
+          Ctrl/Cmd+Shift+↑/↓
+        </p>
+      </div>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
